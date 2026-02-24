@@ -1,11 +1,16 @@
 import os
 from dotenv import load_dotenv
 from pymongo import MongoClient
+import certifi
 
 load_dotenv()
 
 MONGODB_URI = os.getenv("API_KEY")
-client = MongoClient(MONGODB_URI)
+client = MongoClient(
+    MONGODB_URI,
+    tls=True,
+    tlsCAFile=certifi.where()
+)
 
 db = client["news_db"]
 collection = db["articles"]
